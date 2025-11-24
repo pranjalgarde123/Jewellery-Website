@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jewellery Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="common.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">JewelleryShop</div>
+    <div class="search-box">
+      <input type="text" placeholder="Search products...">
+      <button>🔍</button>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="gold.html">Gold jewellery </a></li>
+      <li><a href="silver.html">Silver jewellery </a></li>
+      <li><a href="favourite.html">Favorites ❤️</a></li>
+      <li><a href="cart.html">Cart 🛒</a></li>
+    </ul>  
+  </nav>
+
+  <!-- 🔽 Price Filter -->
+  <div class="filter-box">
+    <label for="priceRange">Filter by Price:</label>
+    <span>₹50000</span>
+    <input type="range" id="priceRange" min="50000" max="1000000" step="1000" value="1000000">
+    <span class="filter-value">₹1000000</span>
+    <button class="apply-btn">Apply</button>
+  </div>
+
+  <div class="container">
+    <div class="product">
+      <img src="https://5.imimg.com/data5/ANDROID/Default/2023/11/360098130/OD/GW/RQ/8659970/product-jpeg-500x500.jpg">
+      <p class="pname">22kt Gold Bangles</p>
+      <b><p class="pprice">₹48,5000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://manubhai.in/SocialMedia/post_artworks/DJBD17342.jpg">
+      <p class="pname">Gold Bangle by Munabai</p>
+      <b><p class="pprice">₹93,010</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://www.everestgoldcovering.com/image/cache/catalog/Bangles/bng580-2.4-size-traditional-south-indian-gold-plated-leaf-design-solid-bangles-for-women-1-850x1000.jpg.webp">
+      <p class="pname">Traditional South-Indian Gold Bangles</p>
+      <b><p class="pprice">₹2,55,100</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://d25g9z9s77rn4i.cloudfront.net/uploads/product/278/1731425368_f39228acd40a2617208d.jpg">
+      <p class="pname">Fairytale Wedding Gold</p>
+      <b><p class="pprice">₹30,457</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://img.tatacliq.com/images/i8/437Wx649H/MP000000012226838_437Wx649H_202202210125211.jpeg">
+      <p class="pname">Joyalukkas 22k Gold Bangle</p>
+      <b><p class="pprice">₹16,000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/41kE11uv-HL._UY1100_.jpg">
+      <p class="pname">Skylear Bangles</p>
+      <b><p class="pprice">₹18,000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://i.pinimg.com/736x/46/11/35/4611352a335be8ed291bbd7ac3fa2ef5.jpg">
+      <p class="pname">Pin by Jui on Gold Bangles</p>
+      <b><p class="pprice">₹22,465</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://www.everestgoldcovering.com/image/cache/catalog/Bangles/bng713-2.4-size-gold-look-forming-gold-bangles-set-for-women-1-850x1000.jpg.webp">
+      <p class="pname">Everest Gold Covering</p>
+      <b><p class="pprice">₹24,567</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+  </div>
+
+  <script>
+    const priceRange = document.getElementById("priceRange");
+    const priceValue = document.querySelector(".filter-value");
+    const applyBtn = document.querySelector(".apply-btn");
+    const products = document.querySelectorAll(".product");
+
+    // Show selected value while sliding
+    priceRange.addEventListener("input", () => {
+      priceValue.textContent = "₹" + Number(priceRange.value).toLocaleString();
+    });
+
+    // Filter only when Apply is clicked
+    applyBtn.addEventListener("click", () => {
+      const maxPrice = parseInt(priceRange.value);
+      products.forEach(product => {
+        const priceText = product.querySelector(".pprice").textContent.replace(/[₹,]/g, "");
+        const price = parseInt(priceText);
+        product.style.display = price <= maxPrice ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>

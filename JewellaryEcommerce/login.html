@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Register</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      text-align: center;
+      background-image: url('https://www.avikalp.com/cdn/shop/products/MWZ0716_wallpaper1_bbbe0a68-c143-43b7-a98f-32fff5b96464.jpg?v=1746040546');
+      background-size: cover;
+      background-position: center;
+    }
+    .form-box {
+      margin: 50px auto;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+    }
+    input { 
+      padding: 8px; 
+      margin: 8px; 
+      width: 90%; 
+    }
+    button { 
+      padding: 10px 20px; 
+      margin-top: 10px;
+      cursor: pointer;
+      background: #d4af37;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #b8902b;
+    }
+    .toggle {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .toggle a {
+      color: blue;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <b><i><h2>🌟 STEP INTO ELEGANCE 🌟</h2></i></b>
+
+  <!-- Login Form -->
+  <div class="form-box" id="loginBox">
+    <h3>Login</h3>
+    <form id="loginForm">
+      <input type="text" id="loginUsername" placeholder="Enter Username" required><br>
+      <input type="password" id="loginPassword" placeholder="Enter Password" required><br>
+      <button type="submit">Login</button>
+    </form>
+    <p id="loginError" style="color:red;"></p>
+    <div class="toggle">Don't have an account? <a onclick="showRegister()">Register</a></div>
+  </div>
+
+  <!-- Register Form -->
+  <div class="form-box" id="registerBox" style="display:none;">
+    <h3>Register</h3>
+    <form id="registerForm">
+      <input type="text" id="regUsername" placeholder="Choose Username" required><br>
+      <input type="password" id="regPassword" placeholder="Choose Password" required><br>
+      <button type="submit">Register</button>
+    </form>
+    <p id="registerMsg" style="color:green;"></p>
+    <div class="toggle">Already have an account? <a onclick="showLogin()">Login</a></div>
+  </div>
+
+  <script>
+    // Switch between Login & Register
+    function showRegister() {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("registerBox").style.display = "block";
+    }
+    function showLogin() {
+      document.getElementById("registerBox").style.display = "none";
+      document.getElementById("loginBox").style.display = "block";
+    }
+
+    // Register (Save user in localStorage)
+    document.getElementById("registerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = document.getElementById("regUsername").value;
+      const password = document.getElementById("regPassword").value;
+
+      localStorage.setItem("user_"+username, password);
+      document.getElementById("registerMsg").textContent = "✅ Registered successfully! You can now login.";
+    });
+
+    // Login
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = document.getElementById("loginUsername").value;
+      const password = document.getElementById("loginPassword").value;
+
+      const storedPassword = localStorage.getItem("user_"+username);
+      if(storedPassword && storedPassword === password) {
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("username", username);
+        window.location.href = "home.html";
+      } else {
+        document.getElementById("loginError").textContent = "Invalid login details!";
+      }
+    });
+  </script>
+</body>
+</html>

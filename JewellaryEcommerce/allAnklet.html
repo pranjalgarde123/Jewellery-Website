@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jewellery Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="common.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="silverbody">
+  <nav class="navbar">
+    <div class="logo">JewelleryShop</div>
+    <div class="search-box">
+      <input type="text" placeholder="Search products...">
+      <button>🔍</button>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="gold.html">Gold jewellery </a></li>
+      <li><a href="silver.html">Silver jewellery </a></li>
+      <li><a href="favourite.html">Favorites ❤️</a></li>
+      <li><a href="cart.html">Cart 🛒</a></li>
+    </ul>  
+  </nav>
+
+  <!-- Price Filter -->
+  <div class="filter-box">
+    <label for="priceRange">Filter by Price:</label>
+    <span>₹50000</span>
+    <input type="range" id="priceRange" min="50000" max="1000000" step="1000" value="1000000">
+    <span class="filter-value">₹1000000</span>
+    <button class="apply-btn">Apply</button>
+  </div>
+
+  <div class="container">
+    <div class="product">
+      <img src="https://images.cltstatic.com/media/product/350/AI00107-SS0000-stars-aligned-anklets-in--silver-prd-1-model.jpg">
+      <p class="pname">Anklet silver design</p>
+      <b><p class="pprice">₹500</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://img.tatacliq.com/images/i14/437Wx649H/MP000000019572741_437Wx649H_202310081746151.jpeg">
+      <p class="pname">Sterling</p>
+      <b><p class="pprice">₹450</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://shop.southindiajewels.com/wp-content/uploads/2023/09/Beautiful-German-Silver-Anklet.jpg">
+      <p class="pname">Silver Anklet</p>
+      <b><p class="pprice">₹200</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://5.imimg.com/data5/ECOM/Default/2024/2/393603335/LZ/ES/UF/139475521/c0tvl-512-500x500.webp">
+      <p class="pname">Chitra Fashion</p>
+      <b><p class="pprice">₹350</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://rukminim2.flixcart.com/image/704/844/kxxl9jk0/shopsy-anklet/x/g/h/2-p-58-payal-2-jack-sparrow-original-imagaa2uxvqrvjdv.jpeg?q=90&crop=false">
+      <p class="pname">Nifter Anklet</p>
+      <b><p class="pprice">₹600</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://silverlinings.in/cdn/shop/products/AN002_2.JPG?v=1757269406">
+      <p class="pname">Silverlinings</p>
+      <b><p class="pprice">₹550</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/61ZQOReeo-L._UY1100_.jpg">
+      <p class="pname">Classic Glim</p>
+      <b><p class="pprice">₹520</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://assets.ajio.com/medias/sys_master/root/20230621/6coA/6492659cd55b7d0c638bfd8c/-473Wx593H-463685585-silver-MODEL.jpg">
+      <p class="pname">Chakrika Traditional</p>
+      <b><p class="pprice">₹610</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+  </div>
+
+  <script>
+    const priceRange = document.getElementById("priceRange");
+    const priceValue = document.querySelector(".filter-value");
+    const applyBtn = document.querySelector(".apply-btn");
+    const products = document.querySelectorAll(".product");
+
+    priceRange.addEventListener("input", () => {
+      priceValue.textContent = "₹" + Number(priceRange.value).toLocaleString();
+    });
+
+    applyBtn.addEventListener("click", () => {
+      const maxPrice = parseInt(priceRange.value);
+      products.forEach(product => {
+        const priceText = product.querySelector(".pprice").textContent.replace(/[₹,]/g, "");
+        const price = parseInt(priceText);
+        product.style.display = price <= maxPrice ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>

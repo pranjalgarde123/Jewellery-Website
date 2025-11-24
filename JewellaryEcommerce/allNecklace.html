@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jewellery Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="common.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">JewelleryShop</div>
+    <div class="search-box">
+      <input type="text" placeholder="Search products...">
+      <button>🔍</button>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="gold.html">Gold jewellery </a></li>
+      <li><a href="silver.html">Silver jewellery </a></li>
+      <li><a href="favourite.html">Favorites ❤️</a></li>
+      <li><a href="cart.html">Cart 🛒</a></li>
+    </ul>  
+  </nav>
+
+  <!-- Price Filter -->
+  <div class="filter-box">
+    <label for="priceRange">Filter by Price:</label>
+    <span>₹50000</span>
+    <input type="range" id="priceRange" min="50000" max="1000000" step="1000" value="1000000">
+    <span class="filter-value">₹1000000</span>
+    <button class="apply-btn">Apply</button>
+  </div>
+
+  <div class="container">
+    <div class="product">
+      <img src="images/prod1.jpg">
+      <p class="pname">Giriraj Jewellers</p>
+      <b><p class="pprice">₹5,09,832</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://d25g9z9s77rn4i.cloudfront.net/uploads/product/371/1714141283_4edce87b25dfbec73dea.png">
+      <p class="pname">NUK262 Necklace</p>
+      <b><p class="pprice">₹2,82,127</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://d25g9z9s77rn4i.cloudfront.net/uploads/product/973/1714141994_266cf030ab9b941b8e52.png">
+      <p class="pname">Pride Traditional</p>
+      <b><p class="pprice">₹2,55,296</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://d25g9z9s77rn4i.cloudfront.net/uploads/product/1341/1707916623_f37993843c432aa445d4.png">
+      <p class="pname">Chitra 22K Choker</p>
+      <b><p class="pprice">₹3,45,678</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://www.chidambaramcovering.in/image/cache/catalog/Necklace1/nlc1374-latest-simple-gold-necklace-design-imitation-jewellery1-850x1000.jpg.webp">
+      <p class="pname">Golden Moments Necklace</p>
+      <b><p class="pprice">₹6,79,832</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://d25g9z9s77rn4i.cloudfront.net/uploads/product/1045/1734095843_07b820a76898df6c14f8.jpg">
+      <p class="pname">Tanishque 22 Carat Necklace</p>
+      <b><p class="pprice">₹8,56,433</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://jewelemarket.com/cdn/shop/files/11054014GL.jpg?v=1738994013">
+      <p class="pname">Classic Glim</p>
+      <b><p class="pprice">₹5,09,832</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://www.everestgoldcovering.com/image/cache/catalog/Necklace1/nlc1326-modern-gold-necklace-design-1-gm-gold-jewellery-online-1-850x1000.jpg.webp">
+      <p class="pname">Chakrika 22K Necklace</p>
+      <b><p class="pprice">₹4,56,763</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+  </div>
+
+  <script>
+    const priceRange = document.getElementById("priceRange");
+    const priceValue = document.querySelector(".filter-value");
+    const applyBtn = document.querySelector(".apply-btn");
+    const products = document.querySelectorAll(".product");
+
+    // Show selected value while sliding
+    priceRange.addEventListener("input", () => {
+      priceValue.textContent = "₹" + Number(priceRange.value).toLocaleString();
+    });
+
+    // Filter only when Apply is clicked
+    applyBtn.addEventListener("click", () => {
+      const maxPrice = parseInt(priceRange.value);
+      products.forEach(product => {
+        const priceText = product.querySelector(".pprice").textContent.replace(/[₹,]/g, "");
+        const price = parseInt(priceText);
+        product.style.display = price <= maxPrice ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>

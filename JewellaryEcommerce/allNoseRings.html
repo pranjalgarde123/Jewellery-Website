@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jewellery Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="common.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="silverbody">
+  <nav class="navbar">
+    <div class="logo">JewelleryShop</div>
+    <div class="search-box">
+      <input type="text" placeholder="Search products...">
+      <button>🔍</button>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="gold.html">Gold jewellery </a></li>
+      <li><a href="silver.html">Silver jewellery </a></li>
+      <li><a href="favourite.html">Favorites ❤️</a></li>
+      <li><a href="cart.html">Cart 🛒</a></li>
+    </ul>  
+  </nav>
+
+  <!-- Price Filter -->
+  <div class="filter-box">
+    <label for="priceRange">Filter by Price:</label>
+    <span>₹50000</span>
+    <input type="range" id="priceRange" min="50000" max="1000000" step="1000" value="1000000">
+    <span class="filter-value">₹1000000</span>
+    <button class="apply-btn">Apply</button>
+  </div>
+
+  <div class="container">
+    <div class="product">
+      <img src="images/nosering.jpg">
+      <p class="pname">Giriraj Jewellers</p>
+      <b><p class="pprice">₹200</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://www.giva.co/cdn/shop/files/AVNP004_1_20cba439-097f-4fad-a75c-b67eb8c7a43b.jpg?v=1723124579&width=533">
+      <p class="pname">Flower Nosering</p>
+      <b><p class="pprice">₹100</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://assets.ajio.com/medias/sys_master/root/20231227/j1Vq/658b554fafa4cf41f5edc72d/-473Wx593H-466919998-silver-MODEL.jpg">
+      <p class="pname">Pure silver nose ring</p>
+      <b><p class="pprice">₹80</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://5.imimg.com/data5/SELLER/Default/2023/10/350005369/TK/RZ/XR/2197825/shnp-018g-500x500.jpg">
+      <p class="pname">Stering silver platted ring</p>
+      <b><p class="pprice">₹200</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhRLe1fqXrdkcnLqFA2Or_ymoS6Cjb5QvRemUXorQ0r7nX9fvXQJSi3qu03yPg8k6Z8HE&usqp=CAU">
+      <p class="pname">Elevant Silver nose pin</p>
+      <b><p class="pprice">₹150</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://nemichandjewels.com/cdn/shop/files/DSC6359.jpg?v=1684094830&width=1946">
+      <p class="pname">Nose Studs silver</p>
+      <b><p class="pprice">₹170</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://5.imimg.com/data5/SELLER/Default/2023/10/350040396/XH/UE/GL/2197825/shnp-0025a-500x500.jpg">
+      <p class="pname">Classic Glim</p>
+      <b><p class="pprice">₹250</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://gemosparkle.com/wp-content/uploads/2022/11/18.jpg">
+      <p class="pname">Traditional nosepin</p>
+      <b><p class="pprice">₹300</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+  </div>
+
+  <script>
+    const priceRange = document.getElementById("priceRange");
+    const priceValue = document.querySelector(".filter-value");
+    const applyBtn = document.querySelector(".apply-btn");
+    const products = document.querySelectorAll(".product");
+
+    priceRange.addEventListener("input", () => {
+      priceValue.textContent = "₹" + Number(priceRange.value).toLocaleString();
+    });
+
+    applyBtn.addEventListener("click", () => {
+      const maxPrice = parseInt(priceRange.value);
+      products.forEach(product => {
+        const priceText = product.querySelector(".pprice").textContent.replace(/[₹,]/g, "");
+        const price = parseInt(priceText);
+        product.style.display = price <= maxPrice ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>

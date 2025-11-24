@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jewellery Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="common.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">JewelleryShop</div>
+    <div class="search-box">
+      <input type="text" placeholder="Search products...">
+      <button>🔍</button>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="gold.html">Gold jewellery </a></li>
+      <li><a href="silver.html">Silver jewellery </a></li>
+      <li><a href="favourite.html">Favorites ❤</a></li>
+      <li><a href="cart.html">Cart 🛒</a></li>
+    </ul>  
+  </nav>
+
+  <!-- Price Filter -->
+  <div class="filter-box">
+    <label for="priceRange">Filter by Price:</label>
+    <span>₹10000</span>
+    <input type="range" id="priceRange" min="10000" max="1000000" step="1000" value="1000000">
+    <span class="filter-value">₹1000000</span>
+    <button class="apply-btn">Apply</button>
+  </div>
+
+  <div class="container">
+    <div class="product">
+      <img src="https://www.tanishq.co.in/dw/image/v2/BKCK_PRD/on/demandware.static/-/Sites-Tanishq-product-catalog/default/dw908fe0fa/images/hi-res/511920FCMAA00.jpg?sw=480&sh=480">
+      <p class="pname">Tanishq</p>
+      <b><p class="pprice">₹12,000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://img.tatacliq.com/images/i16//1348Wx2000H/MP000000021200894_1348Wx2000H_202402160539111.jpeg">
+      <p class="pname">Tatalic rings</p>
+      <b><p class="pprice">₹18967</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://www.tanishq.co.in/dw/image/v2/BKCK_PRD/on/demandware.static/-/Sites-Tanishq-product-catalog/default/dw00f2d8f5/images/hi-res/510689FHAAA00_1.jpg?sw=640&sh=640">
+      <p class="pname">Oranate</p>
+      <b><p class="pprice">₹20,000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://kinclimg3.bluestone.com/f_jpg,c_scale,w_828,q_80,b_rgb:f0f0f0/giproduct/BIDG0319R180_YAA18DIG6XXXXXXXX_ABCD00-PICS-00001-1024-66194.png">
+      <p class="pname">BlueStone</p>
+      <b><p class="pprice">₹13000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://www.dishisjewels.com/image/cache/catalog/5007-Derya%20Gold%20Ring-01-350x350.jpg">
+      <p class="pname">Flower Design</p>
+      <b><p class="pprice">₹12500</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://cdn.caratlane.com/media/catalog/product/cache/6/image/480x480/9df78eab33525d08d6e5fb8d27136e95/U/R/UR01220-1Y0000_11_listfront.jpg">
+      <p class="pname">Agira gold glow</p>
+      <b><p class="pprice">₹12000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://ranka.s3.amazonaws.com/images/Ranka-Jewellers/008_3375_1m">
+      <p class="pname">Rukmini Ring</p>
+      <b><p class="pprice">₹10000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://www.candere.com/media/jewellery/images/GR00105__1.jpeg">
+      <p class="pname">Tanishq Gold Rings</p>
+      <b><p class="pprice">₹9000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+  </div>
+
+  <script>
+    const priceRange = document.getElementById("priceRange");
+    const priceValue = document.querySelector(".filter-value");
+    const applyBtn = document.querySelector(".apply-btn");
+    const products = document.querySelectorAll(".product");
+
+    priceRange.addEventListener("input", () => {
+      priceValue.textContent = "₹" + Number(priceRange.value).toLocaleString();
+    });
+
+    applyBtn.addEventListener("click", () => {
+      const maxPrice = parseInt(priceRange.value);
+      products.forEach(product => {
+        const priceText = product.querySelector(".pprice").textContent.replace(/[₹,]/g, "");
+        const price = parseInt(priceText);
+        product.style.display = price <= maxPrice ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>

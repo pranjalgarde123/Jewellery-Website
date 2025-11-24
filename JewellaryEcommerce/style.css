@@ -1,0 +1,241 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+body{
+  background-color: rgb(223, 186, 92);
+}
+#silverbody{
+  background-color: teal;
+}
+/* Navbar Styles */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #333;
+  padding: 10px 20px;
+  color: white;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: gold;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+}
+
+.search-box input {
+  padding: 6px;
+  border: none;
+  border-radius: 4px 0 0 4px;
+  outline: none;
+}
+
+.search-box button {
+  padding: 6px 10px;
+  border: none;
+  background: gold;
+  cursor: pointer;
+  border-radius: 0 4px 4px 0;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-links li {
+  margin: 0 10px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  padding: 8px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  background: gold;
+  color: black;
+  border-radius: 5px;
+}
+
+/* Mobile */
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .search-box {
+    display: none;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: #222;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 200px;
+    text-align: right;
+    padding: 10px;
+  }
+
+  .nav-links li {
+    margin: 15px 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+.half-background{
+  background-image: url('images/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 50vh;
+  width: 100%;
+}
+.price{
+  height: 150px;
+  width: 500px;
+  background-color: rgb(253, 243, 219);
+  border-radius: 30px;
+  border: 1px solid black;
+  text-align: center;
+  margin-left: 320px;
+  padding-top: 40px;
+}
+.categories{
+  display: flex;
+}
+.necklace,.rings,.earrings,.bengals,.silverRings,.chain,.anklet,.noseRing{
+  height: 130px;
+  width: 130px;
+  border: 1px solid white;
+  border-radius: 50px;
+  background-size: cover;
+  margin-left: 90px;
+  margin-top: 30px;
+}
+.necklace{
+  background-image: url('images/necklace.jpg');
+  text-align: center;
+  opacity: 0.7;
+}
+.necklace:hover,.rings:hover,.earrings:hover,.bengals:hover{
+  height: 135px;
+  width: 135px;
+  border: 0px;
+  box-shadow: 3px 3px 3px 3px rgb(225, 171, 21);
+  opacity: 2;
+}
+.rings{
+  background-image: url('images/ring.jpg');
+  opacity: 0.7;
+}
+.earrings{
+  background-image: url('images/earring.jpg');
+  opacity: 0.7;
+}
+.bengals{
+  background-image: url('images/bangles.jpg');
+  opacity: 0.7;
+}
+.chain{
+  background-image: url('images/chain.jpg');
+  opacity: 0.7;
+}
+.chain:hover,.silverRings:hover,.anklet:hover,.noseRing:hover{
+  height: 135px;
+  width: 135px;
+  border: 0px;
+  box-shadow: 3px 3px 3px 3px rgb(189, 221, 221);
+  opacity: 2;
+}
+.silverRings{
+  background-image: url('images/silverRing.jpg');
+  opacity: 0.7;
+}
+.anklet{
+  background-image: url('images/anklet.jpg');
+  opacity: 0.7;
+}
+.noseRing{
+  background-image: url('images/nosering.jpg');
+  opacity: 0.7;
+}
+.container{
+  background-color: rgb(239, 232, 211);
+  margin: 30px;
+  border-radius: 40px;
+  height: 700px;
+  padding: 25px;
+  display: flex;
+  flex-wrap: wrap;   
+  justify-content: center; 
+  gap: 20px;  
+  .add-btn{
+    background-color: green;
+    padding: 2px;
+    border-radius: 5px;
+  }
+  .add-btn:hover{
+    color: white;
+  }
+}
+.product{
+  height: 250px;
+  width: 200px;
+  border: 1px solid black;
+  margin: 20px;
+  border-radius: 4px;
+  background-color: white;
+  position: relative; /* makes fav-btn position relative to card */
+  overflow: hidden;
+  img{
+    height: 150px;
+    width: 190px;
+    margin: 4px;
+    border-radius: 4px;
+  }
+}
+.product:hover{
+  box-shadow: 4px 4px 4px 4px grey;
+  border-radius: 8px;
+}
+.fav-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: none;
+  border: none;
+  font-size: 30px;   
+  cursor: pointer;
+  color: gray;    
+  transition: 0.3s;
+  line-height: 1;   
+}
+
+.fav-btn.active {
+  color: red; 
+}
+a{
+  text-decoration: none;
+}

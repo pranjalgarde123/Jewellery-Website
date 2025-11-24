@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jewellery Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="common.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="silverbody">
+  <nav class="navbar">
+    <div class="logo">JewelleryShop</div>
+    <div class="search-box">
+      <input type="text" placeholder="Search products...">
+      <button>🔍</button>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="gold.html">Gold jewellery </a></li>
+      <li><a href="silver.html">Silver jewellery </a></li>
+      <li><a href="favourite.html">Favorites ❤️</a></li>
+      <li><a href="cart.html">Cart 🛒</a></li>
+    </ul>  
+  </nav>
+
+  <!-- Price Filter -->
+  <div class="filter-box">
+    <label for="priceRange">Filter by Price:</label>
+    <span>₹50000</span>
+    <input type="range" id="priceRange" min="50000" max="1000000" step="1000" value="1000000">
+    <span class="filter-value">₹1000000</span>
+    <button class="apply-btn">Apply</button>
+  </div>
+
+  <div class="container">
+    <div class="product">
+      <img src="https://blingvine.com/cdn/shop/files/enchanted-necklace-set-necklace-sets-blingvine-301149_360x-tinified_360x.jpg?v=1643964343">
+      <p class="pname">Matt finish rough Design curb pure</p>
+      <b><p class="pprice">₹10,000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://s.alicdn.com/@sc04/kf/H1b99ecaa765c450ca0ebbae314c642b2e.jpg">
+      <p class="pname">Silver Double layer Chain</p>
+      <b><p class="pprice">₹12,342</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://www.soni.fashion/cdn/shop/files/silver-with-diamond-superior-quality-silver-necklace-set-for-women-style-a448_0.jpg?v=1743422022">
+      <p class="pname">Soni Fashion</p>
+      <b><p class="pprice">₹14,296</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://5.imimg.com/data5/SELLER/Default/2025/8/536670877/KF/PE/TJ/234715985/3-500x500.jpg">
+      <p class="pname">Silver Diamond Necklace</p>
+      <b><p class="pprice">₹41,453</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://s.alicdn.com/@sc04/kf/Hf870ea93ae994196899028d1234a7fd3H/1.7-Carat-D-Color-Moissanite-Necklace-for-Women-925-Sterling-Silver-Pendant-Plated-with-950-Platinum-Fashion-Chains.jpg">
+      <p class="pname">Premium chain</p>
+      <b><p class="pprice">₹19,459</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://images.jdmagicbox.com/quickquotes/images_main/gold-plated-silver-colour-24ct-diamond-necklace-16-mm-2221021328-48k9qah9.jpg">
+      <p class="pname">Sili fashion</p>
+      <b><p class="pprice">₹17,560</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdMaItOpeGB12AeodZdgyoEcKWTfONx1_0yUdAo-eyjkBURNc-ik5LpWN4DEeKUhVD7yU&usqp=CAU">
+      <p class="pname">Geometric Design</p>
+      <b><p class="pprice">₹23,679</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://www.rossiajewels.com/wp-content/uploads/2024/08/3-58.png">
+      <p class="pname">Chic leaf Rossia Jewels</p>
+      <b><p class="pprice">₹21,435</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+  </div>
+
+  <script>
+    const priceRange = document.getElementById("priceRange");
+    const priceValue = document.querySelector(".filter-value");
+    const applyBtn = document.querySelector(".apply-btn");
+    const products = document.querySelectorAll(".product");
+
+    priceRange.addEventListener("input", () => {
+      priceValue.textContent = "₹" + Number(priceRange.value).toLocaleString();
+    });
+
+    applyBtn.addEventListener("click", () => {
+      const maxPrice = parseInt(priceRange.value);
+      products.forEach(product => {
+        const priceText = product.querySelector(".pprice").textContent.replace(/[₹,]/g, "");
+        const price = parseInt(priceText);
+        product.style.display = price <= maxPrice ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jewellery Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="common.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">JewelleryShop</div>
+    <div class="search-box">
+      <input type="text" placeholder="Search products...">
+      <button>🔍</button>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="gold.html">Gold jewellery </a></li>
+      <li><a href="silver.html">Silver jewellery </a></li>
+      <li><a href="favourite.html">Favorites ❤️</a></li>
+      <li><a href="cart.html">Cart 🛒</a></li>
+    </ul>  
+  </nav>
+
+  <!-- 🔽 Price Filter -->
+  <div class="filter-box">
+    <label for="priceRange">Filter by Price:</label>
+    <span>₹50000</span>
+    <input type="range" id="priceRange" min="50000" max="1000000" step="1000" value="1000000">
+    <span class="filter-value">₹1000000</span>
+    <button class="apply-btn">Apply</button>
+  </div>
+
+  <div class="container">
+    <div class="product">
+      <img src="https://africanboutique.in/wp-content/uploads/2022/02/DWON-1-1-scaled.jpg">
+      <p class="pname">Gold platted Elegant Trendy Design</p>
+      <b><p class="pprice">₹25,000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://manubhai.in/SocialMedia/post_artworks/DEBE00206.jpg?ver=1">
+      <p class="pname">Munabai Jewellars</p>
+      <b><p class="pprice">₹27,000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://www.candere.com/media/jewellery/images/GE00133__1.jpeg">
+      <p class="pname">Coralie Gold Earings</p>
+      <b><p class="pprice">₹28,296</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://www.chidambaramgoldcovering.com/image/cache/catalog/ChidambaramGoldCovering/earrings/er3849-latest-single-ruby-stone-gold-long-jhumki-earring-shop-online-1-850x1000.jpg">
+      <p class="pname">Multi-layer Jumki Earings</p>
+      <b><p class="pprice">₹30,000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://img.tatacliq.com/images/i8/437Wx649H/MP000000012802038_437Wx649H_202204131146221.jpeg">
+      <p class="pname">P.C.Chandra Earings</p>
+      <b><p class="pprice">₹25,456</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://www.wamanharipethesons.com/portalrepository/images/product/WHPS3300_0_r.jpg">
+      <p class="pname">Traditional Earings</p>
+      <b><p class="pprice">₹22,000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://dreamjwell.com/cdn/shop/products/DSC_6855_07a8face-1aad-4e3d-8b71-831a4689e664.jpg?v=1681535339&width=1445">
+      <p class="pname">DREAMJWELL Earings</p>
+      <b><p class="pprice">₹43,654</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+    <div class="product">
+      <img src="https://www.jiomart.com/images/product/original/rvpr5kbvgu/fashion-frill-fashion-frill-designer-floral-design-gold-plated-drop-earring-for-women-stylish-latest-fancy-earrings-product-images-rvpr5kbvgu-1-202305052157.jpg?im=Resize=(500,630)">
+      <p class="pname">fashion Frill Design</p>
+      <b><p class="pprice">₹42,000</p></b>
+      <button class="add-btn">Add to Cart</button>
+      <button class="fav-btn">♡</button>
+    </div>
+  </div>
+
+  <script>
+    const priceRange = document.getElementById("priceRange");
+    const priceValue = document.querySelector(".filter-value");
+    const applyBtn = document.querySelector(".apply-btn");
+    const products = document.querySelectorAll(".product");
+
+    // Show selected value while sliding
+    priceRange.addEventListener("input", () => {
+      priceValue.textContent = "₹" + Number(priceRange.value).toLocaleString();
+    });
+
+    // Filter only when Apply is clicked
+    applyBtn.addEventListener("click", () => {
+      const maxPrice = parseInt(priceRange.value);
+      products.forEach(product => {
+        const priceText = product.querySelector(".pprice").textContent.replace(/[₹,]/g, "");
+        const price = parseInt(priceText);
+        product.style.display = price <= maxPrice ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
